@@ -611,14 +611,14 @@ classdef groupAdaptationData
             end
         end
 
-        function newThis = removeBias(this)
+        function newThis = removeBias(this, conditions)
             %REMOVEBIAS Remove the baseline bias from every subject.
             %
             %   Applies adaptationData/removeBias to each subject.
             %
             % Inputs:
             %   this - groupAdaptationData object
-            %
+            %   conditions - condition to remove bias from.
             % Outputs:
             %   newThis - groupAdaptationData object
             %
@@ -626,9 +626,12 @@ classdef groupAdaptationData
             %
             % See also ADAPTATIONDATA/REMOVEBIAS.
 
-            newThis = this;
-            for ii = 1:length(this.ID)
-                newThis.adaptData{ii} = this.adaptData{ii}.removeBias;
+            if nargin<2
+                conditions=[];
+            end
+            newThis=this;
+            for i=1:length(this.ID)
+                newThis.adaptData{i}=this.adaptData{i}.removeBias(conditions);
             end
 
         end
